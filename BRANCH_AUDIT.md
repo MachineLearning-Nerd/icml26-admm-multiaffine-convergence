@@ -16,9 +16,15 @@ MyBVUgacQ9 ADMM multi-affine convergence — 6/6 (clean-room numpy, CPU)
 
 It used DineshAI <dinesh.ai.bot@gmail.com> as author and committer and included a Claude co-author trailer. The published history will be rewritten so reachable commits use the GitHub identity for MachineLearning-Nerd and do not retain that trailer. The old master branch will be removed after main becomes the default branch.
 
-## Final-state checks
+## Final published state
 
-After publication, verify all of the following:
+The remote migration was read back at main tip:
+
+~~~text
+40dc2ca4879a593ab905d8a4b61f9006e26f775e
+~~~
+
+The repository then passed the following final-state checks:
 
 - repository name and description match the README;
 - main is the default and sole branch;
