@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "title": "Repro - Last-iterate Convergence of ADMM on Multi-affine Quadratic Equality Constrained Problem",
+  "title": "icml26-admm-multiaffine-convergence",
   "emoji": "🎯",
   "space_id": null,
   "paper": null,
@@ -11,7 +11,7 @@
   "updated_at": "2026-07-22T16:52:48+00:00",
   "root": {
     "slug": "index",
-    "title": "Repro - Last-iterate Convergence of ADMM on Multi-affine Quadratic Equality Constrained Problem",
+    "title": "icml26-admm-multiaffine-convergence",
     "file": "pages/index.md",
     "children": [
       {

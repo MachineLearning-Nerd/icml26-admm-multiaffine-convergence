@@ -1,0 +1,80 @@
+{
+  "paper": "Last-iterate Convergence of ADMM on Multi-affine Quadratic Equality Constrained Problem",
+  "authors": [
+    "Yutong Chao",
+    "Michal Ciebielski",
+    "Jalal Etesami",
+    "Majid Khadiv"
+  ],
+  "arxiv": "2603.11919",
+  "collection_anchor": "MyBVUgacQ9",
+  "scope": "bounded_clean_room_deterministic_admm_proxy",
+  "overall_status": "INCONCLUSIVE",
+  "paper_claims_verified": 0,
+  "paper_claims_total": 6,
+  "finite_proxy_diagnostics_passed": 6,
+  "finite_proxy_diagnostics_total": 6,
+  "claims": [
+    {
+      "id": "C1",
+      "paper_claim": "Theorem 3.1: sublinear convergence under the stated assumptions",
+      "status": "FINITE_TOY_PROXY",
+      "raw_diagnostic": "c1_sublinear",
+      "evidence": "q=1 four-variable quadratic run converges with a near-one tail ratio and non-geometric log-gap fit.",
+      "limitation": "One four-variable quadratic toy with fixed parameters; no general theorem assumptions are certified."
+    },
+    {
+      "id": "C2",
+      "paper_claim": "Theorem 3.2: linear convergence for sufficiently small nonlinear coefficient",
+      "status": "FINITE_TOY_PROXY",
+      "raw_diagnostic": "c2_linear",
+      "evidence": "q=15 toy run reaches zero numerical constraint violation with a finite contraction ratio of about 0.39.",
+      "limitation": "One q=15 toy run is evidence for a finite contraction, not verification of the theorem's bound or assumptions."
+    },
+    {
+      "id": "C3",
+      "paper_claim": "Theorem 3.3: linear convergence with polyhedral indicators",
+      "status": "FINITE_POLYHEDRAL_TOY_PROXY",
+      "raw_diagnostic": "c3_polyhedral",
+      "evidence": "q=15 box-constrained toy run has a finite contraction ratio of about 0.19.",
+      "limitation": "A box-constrained four-variable toy; no general nonsmooth theorem conditions are independently checked."
+    },
+    {
+      "id": "C4",
+      "paper_claim": "Corollary 4.2: locomotion nonlinearity scales as O((delta t)^3)",
+      "status": "CONSTRUCTED_SCALING_PROXY",
+      "raw_diagnostic": "c4_dt_threshold",
+      "evidence": "The script measures a log-log slope of 3.0 and stronger finite contraction at the smallest tested delta t.",
+      "limitation": "The implementation sets the nonlinear coefficient to delta_t**3 by construction; the full locomotion derivation and theorem are not reproduced."
+    },
+    {
+      "id": "C5",
+      "paper_claim": "Figures 2 and 4: q-transition and comparison with other ADMM methods",
+      "status": "FINITE_TOY_TRANSITION_PROXY",
+      "raw_diagnostic": "c5_qtransition",
+      "evidence": "A finite q sweep changes from the q=1 sublinear proxy to a q=10 linear proxy.",
+      "limitation": "The q sweep is a finite toy proxy. PADMM, IPDS-ADMM, and IADMM are not implemented, so the comparative claim is not reproduced."
+    },
+    {
+      "id": "C6",
+      "paper_claim": "Figures 5 and 6: 2D locomotion and humanoid/quadruped validation",
+      "status": "AFFINE_LOCOMOTION_PROXY",
+      "raw_diagnostic": "c6_locomotion",
+      "evidence": "A fixed-geometry affine force-to-momentum system reaches a generated feasible target.",
+      "limitation": "The script fixes contact geometry, generates a feasible target, and solves an affine force problem; it does not reproduce the multi-affine trajectory model or either robot experiment."
+    }
+  ],
+  "claim_status": {
+    "C1": "FINITE_TOY_PROXY",
+    "C2": "FINITE_TOY_PROXY",
+    "C3": "FINITE_POLYHEDRAL_TOY_PROXY",
+    "C4": "CONSTRUCTED_SCALING_PROXY",
+    "C5": "FINITE_TOY_TRANSITION_PROXY",
+    "C6": "AFFINE_LOCOMOTION_PROXY"
+  },
+  "attribution": "MachineLearning-Nerd",
+  "tests_passed": true,
+  "publication_gate_passed": true,
+  "gate_meaning": "Ready for the documented finite-proxy scope; this gate is not evidence that the six paper claims or robot experiments were reproduced.",
+  "verification_command": "python3 repro/src/verify_admm.py && python3 repro/src/finalize_gate.py"
+}

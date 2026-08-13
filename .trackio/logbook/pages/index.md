@@ -1,4 +1,4 @@
-# Repro - Last-iterate Convergence of ADMM on Multi-affine Quadratic Equality Constrained Problem
+# icml26-admm-multiaffine-convergence
 
 ## Pages
 

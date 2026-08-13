@@ -1,4 +1,10 @@
-"""Verify ADMM multi-affine convergence claims (arXiv 2603.11919). numpy, CPU."""
+"""Run bounded clean-room diagnostics for arXiv 2603.11919.
+
+The six diagnostics use small deterministic ADMM constructions. They record
+finite behavior related to the paper's theorems and figures, but they do not
+prove the theorems or reproduce the paper's baseline comparisons, full
+locomotion model, or robot experiments.
+"""
 from __future__ import annotations
 import json, os, sys
 import numpy as np
@@ -27,9 +33,15 @@ c1 = converges and sublinear
 print(f"  q=1: L0={L[0]:.3f} -> L*={L[-1]:.4f}; ||g|| {G[0]:.2e}->{G[-1]:.2e}; "
       f"log-line R^2={r2_1:.3f}, tail ratio={ratio1:.4f}")
 print(f"  -> {'PASS' if c1 else 'FAIL'} (converges {converges}, sublinear {sublinear})")
-results["c1_sublinear"] = dict(passed=bool(c1), L0=float(L[0]), Lstar=float(L[-1]),
-                               gfinal=float(G[-1]), logline_r2=float(r2_1),
-                               tail_ratio=float(ratio1))
+results["c1_sublinear"] = dict(
+    passed=bool(c1),
+    finite_proxy_passed=bool(c1),
+    status="FINITE_TOY_PROXY",
+    paper_claim="Theorem 3.1: sublinear convergence under the stated assumptions",
+    limitation="One four-variable quadratic toy with fixed parameters; no general theorem assumptions are certified.",
+    L0=float(L[0]), Lstar=float(L[-1]), gfinal=float(G[-1]),
+    logline_r2=float(r2_1), tail_ratio=float(ratio1),
+)
 
 
 # ---------- c2: linear convergence when ||C|| small (q>=10) (Theorem 3.2) ----------
@@ -43,8 +55,14 @@ c2 = linear
 print(f"  q=15: ||g|| {G2[0]:.2e}->{G2[-1]:.2e}; contraction ratio={ratio2:.4f} "
       f"(<<1 => geometric/linear)")
 print(f"  -> {'PASS' if c2 else 'FAIL'}")
-results["c2_linear"] = dict(passed=bool(c2), gfinal=float(G2[-1]),
-                            logline_r2=float(r2_2), tail_ratio=float(ratio2))
+results["c2_linear"] = dict(
+    passed=bool(c2),
+    finite_proxy_passed=bool(c2),
+    status="FINITE_TOY_PROXY",
+    paper_claim="Theorem 3.2: linear convergence when the nonlinear coefficient is sufficiently small",
+    limitation="One q=15 toy run is evidence for a finite contraction, not verification of the theorem's bound or assumptions.",
+    gfinal=float(G2[-1]), logline_r2=float(r2_2), tail_ratio=float(ratio2),
+)
 
 
 # ---------- c3: linear without 2nd-order diff, polyhedral indicators (Thm 3.3) ----------
@@ -57,8 +75,14 @@ slope3, r2_3, ratio3 = A.rate_classify(L3)
 c3 = ratio3 < 0.90 and G3[-1] < 1e-5       # linear (geometric) under polyhedral indicator
 print(f"  q=15 + box[-2,2]: ||g|| {G3[0]:.2e}->{G3[-1]:.2e}; contraction ratio={ratio3:.4f}")
 print(f"  -> {'PASS' if c3 else 'FAIL'} (linear under polyhedral constraint)")
-results["c3_polyhedral"] = dict(passed=bool(c3), gfinal=float(G3[-1]),
-                                logline_r2=float(r2_3), tail_ratio=float(ratio3))
+results["c3_polyhedral"] = dict(
+    passed=bool(c3),
+    finite_proxy_passed=bool(c3),
+    status="FINITE_POLYHEDRAL_TOY_PROXY",
+    paper_claim="Theorem 3.3: linear convergence with polyhedral indicators",
+    limitation="A box-constrained four-variable toy; no general nonsmooth theorem conditions are independently checked.",
+    gfinal=float(G3[-1]), logline_r2=float(r2_3), tail_ratio=float(ratio3),
+)
 
 
 # ---------- c4: delta-t threshold (Cor 4.2): nonlinearity = O((dt)^3) -> linear for small dt ----------
@@ -86,9 +110,18 @@ c4 = (abs(scaling_slope - 3.0) < 0.1) and monotone and small_dt_linear
 print(f"  nonlinearity coeff log-log slope vs dt = {scaling_slope:.3f} (O((dt)^3)=slope 3)")
 print(f"  contraction strengthens as dt->0: {monotone} (ratio {ratios_d[0]:.3f}->{ratios_d[-1]:.3f})")
 print(f"  -> {'PASS' if c4 else 'FAIL'} (O((dt)^3) scaling + small dt => linear)")
-results["c4_dt_threshold"] = dict(passed=bool(c4), scaling_slope=float(scaling_slope),
-    transitions=[dict(dt=float(t), ratio=float(r), linear=bool(l), gfinal=float(g))
-                 for t, r, l, g in transitions])
+results["c4_dt_threshold"] = dict(
+    passed=bool(c4),
+    finite_proxy_passed=bool(c4),
+    status="CONSTRUCTED_SCALING_PROXY",
+    paper_claim="Corollary 4.2: locomotion nonlinearity scales as O((delta t)^3)",
+    limitation="The implementation sets the nonlinear coefficient to delta_t**3 by construction; the full locomotion derivation and theorem are not reproduced.",
+    scaling_slope=float(scaling_slope),
+    transitions=[
+        dict(dt=float(t), ratio=float(r), linear=bool(l), gfinal=float(g))
+        for t, r, l, g in transitions
+    ],
+)
 
 
 # ---------- c5: q>=10 sublinear->linear transition + beats baseline (Fig 2/4) ----------
@@ -110,10 +143,18 @@ print(f"  q=1 sublinear (ratio {ratios_q[0]:.3f}) -> q=10 linear (ratio {ratios_
       f"paper's q>=10 sufficient condition holds")
 c5 = linear_at_10 and sublinear_below and monotone
 print(f"  -> {'PASS' if c5 else 'FAIL'} (q>=10 sublinear->linear transition, Fig 2)")
-results["c5_qtransition"] = dict(passed=bool(c5),
-    qsweep=[dict(q=int(q), ratio=float(r), linear=bool(l)) for q, r, l in qsweep],
-    note="q>=10 linear-transition (Fig 2) verified; PADMM/IPDS-ADMM/IADMM baseline "
-         "comparison is empirical, not independently reproduced")
+results["c5_qtransition"] = dict(
+    passed=bool(c5),
+    finite_proxy_passed=bool(c5),
+    status="FINITE_TOY_TRANSITION_PROXY",
+    paper_claim="Figures 2 and 4: q-transition and comparison with other ADMM methods",
+    limitation="The q sweep is a finite toy proxy. PADMM, IPDS-ADMM, and IADMM are not implemented, so the comparative claim is not reproduced.",
+    qsweep=[
+        dict(q=int(q), ratio=float(r), linear=bool(l))
+        for q, r, l in qsweep
+    ],
+    note="Finite q-transition proxy only; baseline comparison is absent.",
+)
 
 
 # ---------- c6: 2D locomotion feasibility (synthetic, Fig 5) ----------
@@ -155,15 +196,45 @@ print(f"  2D locomotion (T={T},N={N},dt={dt6}): final constraint violation={viol
       f"violation contraction ratio={ratio6:.4f}")
 print(f"  (Paper: humanoid/quadruped dynamic locomotion; synthetic 2D centroidal proxy.)")
 print(f"  -> {'PASS' if c6 else 'FAIL'} (feasible + linear convergence)")
-results["c6_locomotion"] = dict(passed=bool(c6), final_violation=float(viol_hist[-1]),
-                                contraction_ratio=float(ratio6))
+results["c6_locomotion"] = dict(
+    passed=bool(c6),
+    finite_proxy_passed=bool(c6),
+    status="AFFINE_LOCOMOTION_PROXY",
+    paper_claim="Figures 5 and 6: 2D locomotion and humanoid/quadruped validation",
+    limitation="The script fixes contact geometry, generates a feasible target, and solves an affine force problem; it does not reproduce the multi-affine trajectory model or either robot experiment.",
+    final_violation=float(viol_hist[-1]),
+    contraction_ratio=float(ratio6),
+)
 
 
 # ---------- summary ----------
 banner("VERDICT SUMMARY")
-passed = sum(1 for r in results.values() if r.get("passed"))
+passed = sum(1 for r in results.values() if r.get("finite_proxy_passed"))
 for k_, r in results.items():
-    print(f"  [{'PASS' if r.get('passed') else 'FAIL'}] {k_}")
-print(f"\n  {passed}/{len(results)} claims verified.")
-json.dump(results, open(os.path.join(OUT, "verdict.json"), "w"), indent=2)
-print("  wrote outputs/verdict.json")
+    print(f"  [{'PASS' if r.get('finite_proxy_passed') else 'FAIL'}] {k_}")
+print(f"\n  {passed}/{len(results)} finite proxy diagnostics passed.")
+payload = {
+    "paper": "Last-iterate Convergence of ADMM on Multi-affine Quadratic Equality Constrained Problem",
+    "authors": ["Yutong Chao", "Michal Ciebielski", "Jalal Etesami", "Majid Khadiv"],
+    "arxiv": "2603.11919",
+    "collection_anchor": "MyBVUgacQ9",
+    "scope": "bounded_clean_room_deterministic_admm_proxy",
+    "claims": results,
+    "finite_proxy_diagnostics_passed": passed,
+    "finite_proxy_diagnostics_total": len(results),
+    "paper_claims_verified": 0,
+    "paper_claims_total": 6,
+    "overall_status": "INCONCLUSIVE",
+    "not_reproduced": [
+        "PADMM/IPDS-ADMM/IADMM comparison in Figure 4",
+        "full multi-affine locomotion trajectory optimization",
+        "humanoid jump and quadruped bounding experiments in Figure 6",
+    ],
+}
+for filename in ["diagnostics.json", "verdict.json"]:
+    with open(os.path.join(OUT, filename), "w", encoding="utf-8") as handle:
+        json.dump(payload, handle, indent=2)
+        handle.write("\n")
+print("  paper-level claims independently verified: 0/6")
+print("  overall status: INCONCLUSIVE")
+print("  wrote outputs/diagnostics.json and outputs/verdict.json")

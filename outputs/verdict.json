@@ -1,110 +1,156 @@
 {
-  "c1_sublinear": {
-    "passed": true,
-    "L0": 1.9247532261105889,
-    "Lstar": 0.5000000019934006,
-    "gfinal": 3.187407449090074e-09,
-    "logline_r2": 0.8293341122112883,
-    "tail_ratio": 0.9896587048810082
+  "paper": "Last-iterate Convergence of ADMM on Multi-affine Quadratic Equality Constrained Problem",
+  "authors": [
+    "Yutong Chao",
+    "Michal Ciebielski",
+    "Jalal Etesami",
+    "Majid Khadiv"
+  ],
+  "arxiv": "2603.11919",
+  "collection_anchor": "MyBVUgacQ9",
+  "scope": "bounded_clean_room_deterministic_admm_proxy",
+  "claims": {
+    "c1_sublinear": {
+      "passed": true,
+      "finite_proxy_passed": true,
+      "status": "FINITE_TOY_PROXY",
+      "paper_claim": "Theorem 3.1: sublinear convergence under the stated assumptions",
+      "limitation": "One four-variable quadratic toy with fixed parameters; no general theorem assumptions are certified.",
+      "L0": 1.9247532261105889,
+      "Lstar": 0.5000000019934006,
+      "gfinal": 3.187407449090074e-09,
+      "logline_r2": 0.8293341122098918,
+      "tail_ratio": 0.9896587048810082
+    },
+    "c2_linear": {
+      "passed": true,
+      "finite_proxy_passed": true,
+      "status": "FINITE_TOY_PROXY",
+      "paper_claim": "Theorem 3.2: linear convergence when the nonlinear coefficient is sufficiently small",
+      "limitation": "One q=15 toy run is evidence for a finite contraction, not verification of the theorem's bound or assumptions.",
+      "gfinal": 0.0,
+      "logline_r2": 0.7623829015631636,
+      "tail_ratio": 0.39072179742657637
+    },
+    "c3_polyhedral": {
+      "passed": true,
+      "finite_proxy_passed": true,
+      "status": "FINITE_POLYHEDRAL_TOY_PROXY",
+      "paper_claim": "Theorem 3.3: linear convergence with polyhedral indicators",
+      "limitation": "A box-constrained four-variable toy; no general nonsmooth theorem conditions are independently checked.",
+      "gfinal": 0.0,
+      "logline_r2": 0.8595012412785507,
+      "tail_ratio": 0.1919379787966685
+    },
+    "c4_dt_threshold": {
+      "passed": true,
+      "finite_proxy_passed": true,
+      "status": "CONSTRUCTED_SCALING_PROXY",
+      "paper_claim": "Corollary 4.2: locomotion nonlinearity scales as O((delta t)^3)",
+      "limitation": "The implementation sets the nonlinear coefficient to delta_t**3 by construction; the full locomotion derivation and theorem are not reproduced.",
+      "scaling_slope": 3.000000000000001,
+      "transitions": [
+        {
+          "dt": 1.5,
+          "ratio": 0.721313787501406,
+          "linear": true,
+          "gfinal": 0.0
+        },
+        {
+          "dt": 1.0,
+          "ratio": 0.9774625836554167,
+          "linear": false,
+          "gfinal": 5.7001062758743615e-09
+        },
+        {
+          "dt": 0.7,
+          "ratio": 0.01805635135387629,
+          "linear": true,
+          "gfinal": 0.0
+        },
+        {
+          "dt": 0.5,
+          "ratio": 0.027767723949587906,
+          "linear": true,
+          "gfinal": 0.0
+        },
+        {
+          "dt": 0.3,
+          "ratio": 0.02777777843895421,
+          "linear": true,
+          "gfinal": 0.0
+        },
+        {
+          "dt": 0.1,
+          "ratio": 0.02777777871533181,
+          "linear": true,
+          "gfinal": 0.0
+        }
+      ]
+    },
+    "c5_qtransition": {
+      "passed": true,
+      "finite_proxy_passed": true,
+      "status": "FINITE_TOY_TRANSITION_PROXY",
+      "paper_claim": "Figures 2 and 4: q-transition and comparison with other ADMM methods",
+      "limitation": "The q sweep is a finite toy proxy. PADMM, IPDS-ADMM, and IADMM are not implemented, so the comparative claim is not reproduced.",
+      "qsweep": [
+        {
+          "q": 1,
+          "ratio": 0.9774625836554167,
+          "linear": false
+        },
+        {
+          "q": 3,
+          "ratio": 0.3052953124970205,
+          "linear": true
+        },
+        {
+          "q": 5,
+          "ratio": 0.3347114414964287,
+          "linear": true
+        },
+        {
+          "q": 8,
+          "ratio": 0.3283576560435103,
+          "linear": true
+        },
+        {
+          "q": 10,
+          "ratio": 0.32695886591727713,
+          "linear": true
+        },
+        {
+          "q": 15,
+          "ratio": 0.39072179742657637,
+          "linear": true
+        },
+        {
+          "q": 20,
+          "ratio": 0.39015854089777124,
+          "linear": true
+        }
+      ],
+      "note": "Finite q-transition proxy only; baseline comparison is absent."
+    },
+    "c6_locomotion": {
+      "passed": true,
+      "finite_proxy_passed": true,
+      "status": "AFFINE_LOCOMOTION_PROXY",
+      "paper_claim": "Figures 5 and 6: 2D locomotion and humanoid/quadruped validation",
+      "limitation": "The script fixes contact geometry, generates a feasible target, and solves an affine force problem; it does not reproduce the multi-affine trajectory model or either robot experiment.",
+      "final_violation": 8.905148516050336e-17,
+      "contraction_ratio": 0.9717528157422637
+    }
   },
-  "c2_linear": {
-    "passed": true,
-    "gfinal": 0.0,
-    "logline_r2": 0.7623829015631637,
-    "tail_ratio": 0.39072179742657637
-  },
-  "c3_polyhedral": {
-    "passed": true,
-    "gfinal": 0.0,
-    "logline_r2": 0.8595012412785508,
-    "tail_ratio": 0.1919379787966685
-  },
-  "c4_dt_threshold": {
-    "passed": true,
-    "scaling_slope": 3.000000000000001,
-    "transitions": [
-      {
-        "dt": 1.5,
-        "ratio": 0.7213137387272754,
-        "linear": true,
-        "gfinal": 0.0
-      },
-      {
-        "dt": 1.0,
-        "ratio": 0.9774625836554167,
-        "linear": false,
-        "gfinal": 5.7001062758743615e-09
-      },
-      {
-        "dt": 0.7,
-        "ratio": 0.01805635135387629,
-        "linear": true,
-        "gfinal": 0.0
-      },
-      {
-        "dt": 0.5,
-        "ratio": 0.027767723949587906,
-        "linear": true,
-        "gfinal": 0.0
-      },
-      {
-        "dt": 0.3,
-        "ratio": 0.02777777843895421,
-        "linear": true,
-        "gfinal": 0.0
-      },
-      {
-        "dt": 0.1,
-        "ratio": 0.02777777871533181,
-        "linear": true,
-        "gfinal": 0.0
-      }
-    ]
-  },
-  "c5_qtransition": {
-    "passed": true,
-    "qsweep": [
-      {
-        "q": 1,
-        "ratio": 0.9774625836554167,
-        "linear": false
-      },
-      {
-        "q": 3,
-        "ratio": 0.3052953124970205,
-        "linear": true
-      },
-      {
-        "q": 5,
-        "ratio": 0.3347114414964287,
-        "linear": true
-      },
-      {
-        "q": 8,
-        "ratio": 0.3283576560435103,
-        "linear": true
-      },
-      {
-        "q": 10,
-        "ratio": 0.32695886591727713,
-        "linear": true
-      },
-      {
-        "q": 15,
-        "ratio": 0.39072179742657637,
-        "linear": true
-      },
-      {
-        "q": 20,
-        "ratio": 0.39015854089777124,
-        "linear": true
-      }
-    ],
-    "note": "q>=10 linear-transition (Fig 2) verified; PADMM/IPDS-ADMM/IADMM baseline comparison is empirical, not independently reproduced"
-  },
-  "c6_locomotion": {
-    "passed": true,
-    "final_violation": 8.905148516050336e-17,
-    "contraction_ratio": 0.9717528272512314
-  }
+  "finite_proxy_diagnostics_passed": 6,
+  "finite_proxy_diagnostics_total": 6,
+  "paper_claims_verified": 0,
+  "paper_claims_total": 6,
+  "overall_status": "INCONCLUSIVE",
+  "not_reproduced": [
+    "PADMM/IPDS-ADMM/IADMM comparison in Figure 4",
+    "full multi-affine locomotion trajectory optimization",
+    "humanoid jump and quadruped bounding experiments in Figure 6"
+  ]
 }
