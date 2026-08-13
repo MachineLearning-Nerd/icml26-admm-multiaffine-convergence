@@ -2,6 +2,8 @@
 
 Independent evidence audit for **“Last-iterate Convergence of ADMM on Multi-affine Quadratic Equality Constrained Problem”** by Yutong Chao, Michal Ciebielski, Jalal Etesami, and Majid Khadiv.
 
+[GitHub repository](https://github.com/MachineLearning-Nerd/icml26-admm-multiaffine-convergence)
+
 > **Status: INCONCLUSIVE at paper level.** Six of six bounded deterministic diagnostics pass, but **0/6 paper-level claims are independently verified**. The real-robot experiments and the comparison baselines are not reproduced.
 
 ## Paper
