@@ -9,59 +9,74 @@
   "arxiv": "2603.11919",
   "collection_anchor": "MyBVUgacQ9",
   "scope": "bounded_clean_room_deterministic_admm_proxy",
-  "overall_status": "INCONCLUSIVE",
+  "overall_status": "INCONCLUSIVE_C1_FINITE_TOY_PROXY_C2_FINITE_TOY_PROXY_C3_FINITE_POLYHEDRAL_TOY_PROXY_C4_CONSTRUCTED_SCALING_PROXY_C5_FINITE_TOY_TRANSITION_PROXY_C6_AFFINE_LOCOMOTION_PROXY_NO_PAPER_CLAIMS_VERIFIED_NO_CURRENT_SCORE",
+  "paper_reproduction": "inconclusive",
+  "claims_total": 6,
   "paper_claims_verified": 0,
   "paper_claims_total": 6,
+  "paper_claims_not_verified": 6,
+  "claims_not_reproduced": 0,
   "finite_proxy_diagnostics_passed": 6,
   "finite_proxy_diagnostics_total": 6,
+  "negative_diagnostics": 0,
+  "evidence_points": 12,
+  "evidence_points_total": 12,
+  "current_score_claim": false,
+  "publication_allowed": false,
   "claims": [
     {
       "id": "C1",
       "paper_claim": "Theorem 3.1: sublinear convergence under the stated assumptions",
       "status": "FINITE_TOY_PROXY",
       "raw_diagnostic": "c1_sublinear",
-      "evidence": "q=1 four-variable quadratic run converges with a near-one tail ratio and non-geometric log-gap fit.",
-      "limitation": "One four-variable quadratic toy with fixed parameters; no general theorem assumptions are certified."
+      "evidence": "One q=1 four-variable quadratic run records a finite near-one tail ratio.",
+      "limitation": "One four-variable quadratic toy with fixed parameters; no general theorem assumptions are certified.",
+      "paper_claim_reproduced": false
     },
     {
       "id": "C2",
-      "paper_claim": "Theorem 3.2: linear convergence for sufficiently small nonlinear coefficient",
+      "paper_claim": "Theorem 3.2: linear convergence when the nonlinear coefficient is sufficiently small",
       "status": "FINITE_TOY_PROXY",
       "raw_diagnostic": "c2_linear",
-      "evidence": "q=15 toy run reaches zero numerical constraint violation with a finite contraction ratio of about 0.39.",
-      "limitation": "One q=15 toy run is evidence for a finite contraction, not verification of the theorem's bound or assumptions."
+      "evidence": "One q=15 toy run records a finite geometric contraction.",
+      "limitation": "One q=15 toy run is evidence for a finite contraction, not verification of the theorem's bound or assumptions.",
+      "paper_claim_reproduced": false
     },
     {
       "id": "C3",
       "paper_claim": "Theorem 3.3: linear convergence with polyhedral indicators",
       "status": "FINITE_POLYHEDRAL_TOY_PROXY",
       "raw_diagnostic": "c3_polyhedral",
-      "evidence": "q=15 box-constrained toy run has a finite contraction ratio of about 0.19.",
-      "limitation": "A box-constrained four-variable toy; no general nonsmooth theorem conditions are independently checked."
+      "evidence": "One q=15 box-constrained toy records a finite contraction.",
+      "limitation": "A box-constrained four-variable toy; no general nonsmooth theorem conditions are independently checked.",
+      "paper_claim_reproduced": false
     },
     {
       "id": "C4",
       "paper_claim": "Corollary 4.2: locomotion nonlinearity scales as O((delta t)^3)",
       "status": "CONSTRUCTED_SCALING_PROXY",
       "raw_diagnostic": "c4_dt_threshold",
-      "evidence": "The script measures a log-log slope of 3.0 and stronger finite contraction at the smallest tested delta t.",
-      "limitation": "The implementation sets the nonlinear coefficient to delta_t**3 by construction; the full locomotion derivation and theorem are not reproduced."
+      "evidence": "The existing delta-t diagnostic records a finite coefficient-scaling slope.",
+      "limitation": "The implementation sets the nonlinear coefficient to delta_t**3 by construction; the full locomotion derivation and theorem are not reproduced.",
+      "paper_claim_reproduced": false
     },
     {
       "id": "C5",
-      "paper_claim": "Figures 2 and 4: q-transition and comparison with other ADMM methods",
+      "paper_claim": "Figures 2 and 4: q transition and comparison with other ADMM methods",
       "status": "FINITE_TOY_TRANSITION_PROXY",
       "raw_diagnostic": "c5_qtransition",
-      "evidence": "A finite q sweep changes from the q=1 sublinear proxy to a q=10 linear proxy.",
-      "limitation": "The q sweep is a finite toy proxy. PADMM, IPDS-ADMM, and IADMM are not implemented, so the comparative claim is not reproduced."
+      "evidence": "The existing q sweep records a finite toy transition; comparison baselines are absent.",
+      "limitation": "The q sweep is a finite toy proxy. PADMM, IPDS-ADMM, and IADMM are not implemented, so the comparative claim is not reproduced.",
+      "paper_claim_reproduced": false
     },
     {
       "id": "C6",
       "paper_claim": "Figures 5 and 6: 2D locomotion and humanoid/quadruped validation",
       "status": "AFFINE_LOCOMOTION_PROXY",
       "raw_diagnostic": "c6_locomotion",
-      "evidence": "A fixed-geometry affine force-to-momentum system reaches a generated feasible target.",
-      "limitation": "The script fixes contact geometry, generates a feasible target, and solves an affine force problem; it does not reproduce the multi-affine trajectory model or either robot experiment."
+      "evidence": "The existing fixed-geometry affine force proxy reaches a generated target.",
+      "limitation": "The script fixes contact geometry, generates a feasible target, and solves an affine force problem; it does not reproduce the multi-affine trajectory model or either robot experiment.",
+      "paper_claim_reproduced": false
     }
   ],
   "claim_status": {
@@ -72,9 +87,18 @@
     "C5": "FINITE_TOY_TRANSITION_PROXY",
     "C6": "AFFINE_LOCOMOTION_PROXY"
   },
-  "attribution": "MachineLearning-Nerd",
+  "not_reproduced": [
+    "PADMM/IPDS-ADMM/IADMM comparison in Figure 4",
+    "full multi-affine locomotion trajectory optimization",
+    "humanoid jump and quadruped bounding experiments in Figure 6"
+  ],
+  "attribution": "MachineLearning-Nerd <MachineLearning-Nerd@users.noreply.github.com>",
   "tests_passed": true,
+  "documentation_gate_passed": true,
   "publication_gate_passed": true,
+  "paper_reproduction_gate_passed": false,
+  "paper_algorithm_implemented": false,
+  "paper_claims_reproduced": false,
   "gate_meaning": "Ready for the documented finite-proxy scope; this gate is not evidence that the six paper claims or robot experiments were reproduced.",
-  "verification_command": "python3 repro/src/verify_admm.py && python3 repro/src/finalize_gate.py"
+  "verification_command": "python3 repro/src/finalize_gate.py"
 }

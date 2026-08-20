@@ -1,97 +1,113 @@
-# ICML 2026 — Last-iterate Convergence of ADMM on Multi-affine Quadratic Equality Constrained Problems
+# ICML 2026 — ADMM on Multi-Affine Quadratic Constraints
 
-Independent evidence audit for **“Last-iterate Convergence of ADMM on Multi-affine Quadratic Equality Constrained Problem”** by Yutong Chao, Michal Ciebielski, Jalal Etesami, and Majid Khadiv.
+Paper-level result: **INCONCLUSIVE**.
 
-[GitHub repository](https://github.com/MachineLearning-Nerd/icml26-admm-multiaffine-convergence)
+This repository is an independent, bounded clean-room audit of **Last-iterate
+Convergence of ADMM on Multi-affine Quadratic Equality Constrained Problem**.
+It contains six deterministic NumPy diagnostics for selected toy,
+constructed-scaling, and affine special-case behaviors. It does not reproduce
+the paper's general proofs, comparison baselines, full locomotion model, or
+robot experiments.
 
-> **Status: INCONCLUSIVE at paper level.** Six of six bounded deterministic diagnostics pass, but **0/6 paper-level claims are independently verified**. The real-robot experiments and the comparison baselines are not reproduced.
+Six of six finite proxies pass, but zero of six complete paper claims are
+independently verified. The repository is suitable for publication as a
+scoped audit only; it makes no current external score claim.
 
 ## Paper
 
-- arXiv: [2603.11919](https://arxiv.org/abs/2603.11919) (v1, 2026-03-12)
-- Paper HTML: [arxiv.org/html/2603.11919](https://arxiv.org/html/2603.11919)
-- Public OpenReview paper record: [DkgGu5AzRD](https://openreview.net/forum?id=DkgGu5AzRD)
-- Collection anchor in the original repository: MyBVUgacQ9
+- Title: Last-iterate Convergence of ADMM on Multi-affine Quadratic Equality Constrained Problem
+- Authors: Yutong Chao, Michal Ciebielski, Jalal Etesami, and Majid Khadiv
+- arXiv: [2603.11919](https://arxiv.org/abs/2603.11919), version 1
+- OpenReview: [DkgGu5AzRD](https://openreview.net/forum?id=DkgGu5AzRD)
+- Collection anchor: MyBVUgacQ9
+- Canonical repository: [MachineLearning-Nerd/icml26-admm-multiaffine-convergence](https://github.com/MachineLearning-Nerd/icml26-admm-multiaffine-convergence)
 
-The paper studies non-convex optimization with multi-affine quadratic equality constraints:
+The paper studies block-coordinate ADMM for non-convex problems with
+multi-affine quadratic equality constraints. It develops last-iterate
+convergence results, conditions for sublinear and linear behavior, a
+polyhedral-indicator extension, and a robotics-motivated locomotion
+formulation. The reported experiments include q-controlled toy problems,
+method comparisons, 2D locomotion, and humanoid and quadruped demonstrations.
 
-minimize F(x) + phi(z) subject to A(x) + Qz = 0.
+## Claim-to-evidence summary
 
-It analyzes block-coordinate ADMM under strong-convexity, smoothness, subanalyticity, and full-row-rank assumptions. The paper establishes last-iterate convergence and sublinear behavior, gives linear-rate conditions when the nonlinear coefficient is sufficiently small, extends a result to polyhedral indicator constraints, and applies the framework to discretized robotic locomotion. Its experiments include a q-controlled toy problem, comparisons with PADMM/IPDS-ADMM/IADMM, a 2D locomotion example, and humanoid and quadruped robot demonstrations.
-
-This repository is a clean-room NumPy diagnostic. It is not a full implementation of the paper’s theorem assumptions, locomotion formulation, comparison baselines, or robot experiments.
-
-## Evidence summary
-
-| ID | Paper claim or experiment | Evidence produced here | Status |
-|---|---|---|---|
-| C1 | Theorem 3.1: sublinear convergence | One q=1 four-variable quadratic run with a near-one tail ratio | FINITE_TOY_PROXY |
-| C2 | Theorem 3.2: linear convergence for small nonlinearity | One q=15 toy run with a finite contraction ratio | FINITE_TOY_PROXY |
+| ID | Paper target | Evidence produced here | Status |
+| --- | --- | --- | --- |
+| C1 | Theorem 3.1: sublinear convergence | One q=1 four-variable quadratic run | FINITE_TOY_PROXY |
+| C2 | Theorem 3.2: linear convergence for small nonlinearity | One q=15 toy run with finite contraction | FINITE_TOY_PROXY |
 | C3 | Theorem 3.3: polyhedral-indicator linear convergence | One q=15 box-constrained toy run | FINITE_POLYHEDRAL_TOY_PROXY |
-| C4 | Corollary 4.2: O((delta t)^3) locomotion nonlinearity | Direct coefficient-scaling and finite delta-t convergence diagnostic | CONSTRUCTED_SCALING_PROXY |
-| C5 | Figures 2 and 4: q transition and method comparison | q sweep only; comparison methods are absent | FINITE_TOY_TRANSITION_PROXY |
-| C6 | Figures 5 and 6: locomotion and robot validation | Fixed-geometry affine force feasibility proxy; no robot experiment | AFFINE_LOCOMOTION_PROXY |
+| C4 | Corollary 4.2: O((delta t)^3) locomotion scaling | Coefficient scaling and finite delta-t transition diagnostic | CONSTRUCTED_SCALING_PROXY |
+| C5 | Figures 2 and 4: q transition and method comparison | q sweep; comparison methods are absent | FINITE_TOY_TRANSITION_PROXY |
+| C6 | Figures 5 and 6: locomotion and robot validation | Fixed-geometry affine force-feasibility proxy | AFFINE_LOCOMOTION_PROXY |
 
-The six passing results are finite diagnostics, not six reproduced paper claims. A proxy pass means that the recorded computation behaved as expected under its stated synthetic setup.
+These statuses describe local finite evidence, not successful reproduction of
+the associated paper claims. The machine-readable claim contract is in
+[claims.json](claims.json), and the production paths and limitations are in
+[CLAIM_EVIDENCE.md](CLAIM_EVIDENCE.md).
 
 ## How each claim is produced
 
-Run:
+The repository's existing raw measurements are preserved in
+[outputs/diagnostics.json](outputs/diagnostics.json). The original scientific
+runner is [repro/src/verify_admm.py](repro/src/verify_admm.py), and its
+clean-room implementation is [repro/src/admm_ma.py](repro/src/admm_ma.py).
+This documentation workflow consumes the recorded diagnostics; it does not run
+the scientific implementation.
+
+The metadata-only publication path is:
 
 ~~~bash
-python3 repro/src/verify_admm.py
 python3 repro/src/finalize_gate.py
+python3 verify_final.py
 ~~~
 
-The verifier writes raw measurements to [outputs/diagnostics.json](outputs/diagnostics.json) and [outputs/verdict.json](outputs/verdict.json). The finalizer writes the conservative six-claim report to [outputs/gate.json](outputs/gate.json) and [publication_gate.json](publication_gate.json).
+The finalizer converts the existing raw diagnostics into
+[outputs/verdict.json](outputs/verdict.json), [outputs/gate.json](outputs/gate.json),
+and [publication_gate.json](publication_gate.json). The final verifier checks
+the claim statuses, evidence counts, required documentation, branch policy,
+attribution, and fail-closed publication flags.
 
-### C1 — Theorem 3.1 proxy
+## Evidence boundary
 
-admm_qproblem is run on the four-variable constraint x1*x2 - x3*x4 + q*z + 1 = 0 with q=1, rho=5, and a fixed initialization. rate_classify measures the augmented-Lagrangian gap and constraint violation. A decreasing run with a non-geometric log-gap fit and tail ratio near one is recorded as the finite sublinear proxy.
+- Finite proxy diagnostics passed: **6/6**
+- Scoped evidence points: **12/12**
+- Complete paper claims independently verified: **0/6**
+- Current score claim: **false**
+- Publication as a full reproduction: **not allowed**
 
-### C2 — Theorem 3.2 proxy
+The following remain outside the verified boundary:
 
-The same toy problem is run with q=15. The diagnostic records the final constraint violation and a tail contraction ratio. This checks one finite geometric-contraction instance; it does not check the paper’s condition involving Q, C, the limit point, or the Lagrangian Hessian.
-
-### C3 — Theorem 3.3 proxy
-
-The q=15 toy problem is run with a box projection on each x block. The finite contraction and final violation are recorded. The box is a single synthetic polyhedral indicator, not a validation of the general nonsmooth proof.
-
-### C4 — Corollary 4.2 proxy
-
-admm_deltat explicitly sets the nonlinear coefficient to delta_t^3, runs several delta-t values, and fits the known coefficient sequence on a log-log scale. The slope is 3.0 in this implementation. Because the scaling is built into the diagnostic, this is labeled CONSTRUCTED_SCALING_PROXY; the full robotic derivation is not reproduced.
-
-### C5 — Figures 2 and 4 proxy
-
-The verifier sweeps q in 1, 3, 5, 8, 10, 15, and 20 and records whether the toy contraction threshold changes. It does not implement PADMM, IPDS-ADMM, or IADMM, so the comparative performance claim is not reproduced.
-
-### C6 — Figures 5 and 6 proxy
-
-The script constructs a fixed contact-geometry force-to-momentum matrix M, generates a target k_target from a random feasible force, and solves M f = k_target with a linear equality-constrained update. This makes feasibility easy to audit, but it is an affine special case and not the paper’s multi-affine trajectory optimization. No humanoid jump, quadruped bounding, kinematics tracking, randomized trial, or robot result is present.
-
-## What is not reproduced
-
-- the assumptions and general proof paths of Theorems 3.1–3.3;
-- exact multi-affine locomotion dynamics with variable center of mass;
-- PADMM, IPDS-ADMM, and IADMM comparison curves;
-- the paper’s dynamic locomotion setup and Figure 6 robot demonstrations;
-- real-robot or high-dimensional kinematics execution;
-- all reported random trials, parameter sweeps, and paper figures.
+- theorem assumptions, proofs, and general convergence guarantees;
+- PADMM, IPDS-ADMM, and IADMM comparison implementations and curves;
+- the full multi-affine locomotion trajectory optimization;
+- the paper's humanoid jump and quadruped bounding demonstrations;
+- random-trial aggregates, paper figures, and real-robot validation.
 
 ## Repository map
 
-- [repro/src/admm_ma.py](repro/src/admm_ma.py) — clean-room ADMM toy solvers, delta-t construction, rate classifier, and a gradient-descent baseline helper.
-- [repro/src/verify_admm.py](repro/src/verify_admm.py) — six bounded diagnostics and JSON generation.
-- [repro/src/finalize_gate.py](repro/src/finalize_gate.py) — conservative paper-claim gate.
-- [outputs/](outputs) — raw diagnostics, verdict, and gate reports.
-- [.trackio/logbook/](.trackio/logbook) — readable experiment notes.
-- [STATUS.md](STATUS.md), [GATE_READY.md](GATE_READY.md), [BRANCH_AUDIT.md](BRANCH_AUDIT.md) — status, gate interpretation, and branch record.
+- [repro/src/admm_ma.py](repro/src/admm_ma.py) — clean-room toy ADMM solvers and rate helpers.
+- [repro/src/verify_admm.py](repro/src/verify_admm.py) — source of the six existing diagnostics.
+- [repro/src/finalize_gate.py](repro/src/finalize_gate.py) — metadata-only conservative gate generator.
+- [outputs/diagnostics.json](outputs/diagnostics.json) — existing raw measurements.
+- [CLAIM_EVIDENCE.md](CLAIM_EVIDENCE.md) — claim-to-evidence production ledger.
+- [SOURCE_AUDIT.md](SOURCE_AUDIT.md) — contents and missing-scope audit.
+- [STATUS.md](STATUS.md) — concise reproduction status.
+- [BRANCH_AUDIT.md](BRANCH_AUDIT.md) — branch and history normalization record.
+- [verify_final.py](verify_final.py) — fail-closed final-state verifier.
 
 ## Branches and attribution
 
-The cleaned publication branch is main. The original snapshot used master and had no orx or orx-* branch. See [BRANCH_AUDIT.md](BRANCH_AUDIT.md) for the migration and identity checks.
+main is the only canonical publication branch. The former repository name was
+icml26-repro-MyBVUgacQ9-admm-multiaffine; the live repository is now
+icml26-admm-multiaffine-convergence. See [BRANCH_AUDIT.md](BRANCH_AUDIT.md)
+for the recovery bundle, source tip, branch policy, and identity normalization.
 
-Approved cleanup commits are attributed to **MachineLearning-Nerd**. This is repository-maintenance attribution and does not imply authorship of the paper or its code.
+Reachable maintenance commits use:
+
+MachineLearning-Nerd <MachineLearning-Nerd@users.noreply.github.com>
+
+This is repository-maintenance attribution and does not claim authorship of
+the paper or its implementation.
 
 ## Citation
 
@@ -107,6 +123,15 @@ Approved cleanup commits are attributed to **MachineLearning-Nerd**. This is rep
 }
 ~~~
 
+The repository metadata citation is also available in
+[CITATION.cff](CITATION.cff).
+
 ## Thank you
 
-Thank you to Yutong Chao, Michal Ciebielski, Jalal Etesami, and Majid Khadiv for sharing the paper’s mathematical formulation, convergence analysis, and robotics motivation. This audit records a deliberately limited clean-room check so readers can distinguish finite toy evidence from the paper’s general guarantees and real-system experiments.
+Thank you to Yutong Chao, Michal Ciebielski, Jalal Etesami, and Majid Khadiv
+for sharing the paper's mathematical formulation, convergence analysis, and
+robotics motivation. This independent audit makes the finite toy evidence and
+its limitations explicit so readers can distinguish a bounded diagnostic from
+the paper's general guarantees and real-system experiments.
+
+See [AUTHOR_THANK_YOU.md](AUTHOR_THANK_YOU.md) for the standalone note.

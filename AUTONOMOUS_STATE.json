@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "INCONCLUSIVE_C1_FINITE_TOY_PROXY_C2_FINITE_TOY_PROXY_C3_FINITE_POLYHEDRAL_TOY_PROXY_C4_CONSTRUCTED_SCALING_PROXY_C5_FINITE_TOY_TRANSITION_PROXY_C6_AFFINE_LOCOMOTION_PROXY_NO_PAPER_CLAIMS_VERIFIED_NO_CURRENT_SCORE",
+  "repository": {
+    "owner": "MachineLearning-Nerd",
+    "name": "icml26-admm-multiaffine-convergence",
+    "canonical_branch": "main",
+    "canonical_email": "MachineLearning-Nerd@users.noreply.github.com",
+    "recovery_bundle_sha256": "a40241647aa4b1b537aa962ed2ab51638ac411f921da5fff4c1e74268154ffe9"
+  },
+  "source": {
+    "source_tip_before_standardization": "87e164fc1b14a861e95e616ccc4d6cf632f8f258",
+    "paper": "2603.11919",
+    "paper_version": "v1",
+    "openreview_submission": "DkgGu5AzRD"
+  },
+  "evidence": {
+    "finite_proxy_diagnostics_passed": 6,
+    "finite_proxy_diagnostics_total": 6,
+    "negative_diagnostics": 0,
+    "evidence_points": 12,
+    "evidence_points_total": 12,
+    "paper_claims_verified": 0,
+    "current_score_claim": false,
+    "publication_allowed": false
+  },
+  "attribution": "MachineLearning-Nerd <MachineLearning-Nerd@users.noreply.github.com>"
+}

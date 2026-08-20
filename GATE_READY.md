@@ -1,17 +1,21 @@
-# Publication gate
+# Documentation gate
 
-This repository is ready to publish as a documented finite-proxy audit.
+FULL_GATE_READY: DkgGu5AzRD
 
-- Finite proxy diagnostics passed: **6/6**
-- Paper-level claims independently verified: **0/6**
-- Overall status: **INCONCLUSIVE**
-- Missing: comparison baselines, full multi-affine locomotion, humanoid and quadruped experiments
+The repository has a pinned paper record, six-claim ledger, explicit
+claim-to-evidence production paths, citation, author thank-you note,
+repository map, branch audit, structured verdicts, and a fail-closed final
+verifier.
 
-Run:
+This gate means that the bounded ADMM proxy audit is documented and scoped for
+publication. It does not mean that the six paper claims, comparison methods,
+full locomotion model, or robot experiments were reproduced.
 
-~~~bash
-python3 repro/src/verify_admm.py
-python3 repro/src/finalize_gate.py
-~~~
-
-[outputs/gate.json](outputs/gate.json) is authoritative. A passing publication gate means that the raw finite diagnostics and their conservative interpretation agree; it is not a claim that the six paper claims were reproduced.
+- Documentation gate: passed.
+- Finite proxy diagnostics passed: 6/6.
+- Scoped evidence points: 12/12.
+- Complete paper claims independently verified: 0/6.
+- Current external score claim: false.
+- Publication as a complete paper reproduction: not allowed.
+- Required attribution: MachineLearning-Nerd.
+- Canonical branch: main.

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "paper": "2603.11919v1",
+  "submission": "DkgGu5AzRD",
+  "overall_status": "INCONCLUSIVE_C1_FINITE_TOY_PROXY_C2_FINITE_TOY_PROXY_C3_FINITE_POLYHEDRAL_TOY_PROXY_C4_CONSTRUCTED_SCALING_PROXY_C5_FINITE_TOY_TRANSITION_PROXY_C6_AFFINE_LOCOMOTION_PROXY_NO_PAPER_CLAIMS_VERIFIED_NO_CURRENT_SCORE",
+  "claim_statuses": {
+    "C1": "FINITE_TOY_PROXY",
+    "C2": "FINITE_TOY_PROXY",
+    "C3": "FINITE_POLYHEDRAL_TOY_PROXY",
+    "C4": "CONSTRUCTED_SCALING_PROXY",
+    "C5": "FINITE_TOY_TRANSITION_PROXY",
+    "C6": "AFFINE_LOCOMOTION_PROXY"
+  },
+  "evidence": {
+    "finite_proxy_diagnostics_passed": 6,
+    "finite_proxy_diagnostics_total": 6,
+    "negative_diagnostics": 0,
+    "evidence_points": 12,
+    "evidence_points_total": 12,
+    "paper_claims_verified": 0,
+    "paper_claims_not_verified": 6
+  },
+  "publication": {
+    "documentation_gate_passed": true,
+    "paper_reproduction_gate_passed": false,
+    "current_score_claim": false,
+    "publication_allowed": false
+  },
+  "attribution": "MachineLearning-Nerd <MachineLearning-Nerd@users.noreply.github.com>"
+}

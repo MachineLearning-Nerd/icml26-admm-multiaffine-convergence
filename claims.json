@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "paper": "Last-iterate Convergence of ADMM on Multi-affine Quadratic Equality Constrained Problem",
+  "arxiv": "2603.11919v1",
+  "openreview": "DkgGu5AzRD",
+  "overall_status": "INCONCLUSIVE_C1_FINITE_TOY_PROXY_C2_FINITE_TOY_PROXY_C3_FINITE_POLYHEDRAL_TOY_PROXY_C4_CONSTRUCTED_SCALING_PROXY_C5_FINITE_TOY_TRANSITION_PROXY_C6_AFFINE_LOCOMOTION_PROXY_NO_PAPER_CLAIMS_VERIFIED_NO_CURRENT_SCORE",
+  "audit": {
+    "finite_proxy_diagnostics_passed": 6,
+    "finite_proxy_diagnostics_total": 6,
+    "negative_diagnostics": 0,
+    "claims_total": 6,
+    "paper_claims_verified": 0,
+    "paper_claims_not_verified": 6,
+    "claims_not_reproduced": 0,
+    "evidence_points": 12,
+    "evidence_points_total": 12,
+    "current_score_claim": false,
+    "publication_allowed": false
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "paper_claim": "Theorem 3.1: sublinear convergence under the stated assumptions",
+      "status": "FINITE_TOY_PROXY",
+      "raw_diagnostic": "c1_sublinear",
+      "evidence": "One q=1 four-variable quadratic run has final violation 3.187407449090074e-09, tail ratio 0.9896587048810082, and log-line R2 0.8293341122098918.",
+      "limitation": "One fixed toy does not certify the theorem assumptions or general result.",
+      "paper_claim_reproduced": false
+    },
+    {
+      "id": "C2",
+      "paper_claim": "Theorem 3.2: linear convergence when the nonlinear coefficient is sufficiently small",
+      "status": "FINITE_TOY_PROXY",
+      "raw_diagnostic": "c2_linear",
+      "evidence": "One q=15 toy reaches zero numerical violation with tail contraction ratio 0.39072179742657637.",
+      "limitation": "A finite contraction is not verification of the theorem bound or assumptions.",
+      "paper_claim_reproduced": false
+    },
+    {
+      "id": "C3",
+      "paper_claim": "Theorem 3.3: linear convergence with polyhedral indicators",
+      "status": "FINITE_POLYHEDRAL_TOY_PROXY",
+      "raw_diagnostic": "c3_polyhedral",
+      "evidence": "One q=15 box-constrained toy has tail contraction ratio 0.1919379787966685.",
+      "limitation": "One box constraint does not check the general nonsmooth theorem conditions.",
+      "paper_claim_reproduced": false
+    },
+    {
+      "id": "C4",
+      "paper_claim": "Corollary 4.2: locomotion nonlinearity scales as O((delta t)^3)",
+      "status": "CONSTRUCTED_SCALING_PROXY",
+      "raw_diagnostic": "c4_dt_threshold",
+      "evidence": "The recorded log-log coefficient slope is 3.000000000000001 across finite delta-t settings.",
+      "limitation": "The implementation sets delta_t**3 by construction; the full locomotion derivation is absent.",
+      "paper_claim_reproduced": false
+    },
+    {
+      "id": "C5",
+      "paper_claim": "Figures 2 and 4: q transition and comparison with other ADMM methods",
+      "status": "FINITE_TOY_TRANSITION_PROXY",
+      "raw_diagnostic": "c5_qtransition",
+      "evidence": "A finite q sweep records the toy transition from q=1 to q=10 and above.",
+      "limitation": "PADMM, IPDS-ADMM, and IADMM are absent, so the comparative claim is not reproduced.",
+      "paper_claim_reproduced": false
+    },
+    {
+      "id": "C6",
+      "paper_claim": "Figures 5 and 6: 2D locomotion and humanoid/quadruped validation",
+      "status": "AFFINE_LOCOMOTION_PROXY",
+      "raw_diagnostic": "c6_locomotion",
+      "evidence": "A fixed-geometry affine force map reaches final violation 8.905148516050336e-17.",
+      "limitation": "The multi-affine trajectory and humanoid/quadruped experiments are absent.",
+      "paper_claim_reproduced": false
+    }
+  ],
+  "attribution": "MachineLearning-Nerd <MachineLearning-Nerd@users.noreply.github.com>"
+}
