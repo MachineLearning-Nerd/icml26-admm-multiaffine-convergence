@@ -80,7 +80,7 @@ remote_heads = {
         "refs/remotes/origin",
         "--format=%(refname:short)",
     ).splitlines()
-    if line and not line.endswith("/HEAD")
+    if line.startswith("origin/") and not line.endswith("/HEAD")
 }
 if remote_heads and remote_heads != {"main"}:
     fail("remote_branches_" + ",".join(sorted(remote_heads)))
